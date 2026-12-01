@@ -1,0 +1,14 @@
+# Personal data from real runs (never upload)
+/triage.md
+/log.md
+/deadlines.csv
+/contacts.csv
+/corrections.csv
+/runs/
+
+# Local / machine files
+.claude/settings.local.json
+__pycache__/
+*.pyc
+.DS_Store
+~$*.docx
