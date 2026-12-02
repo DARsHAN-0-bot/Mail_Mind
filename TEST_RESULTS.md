@@ -56,7 +56,22 @@ Summary: 10 of 10 sorted correctly (pass mark 8 of 10). 10 of 10 urgent flags, d
 
 ## 7. What I Changed
 
-*[To be filled in by me]*
+On 2 December 2026 I reran the offline test with a brand-new MailMind session (Claude Sonnet 5.5, the same model as the daily runs), so that sorting, deadlines and drafts were all made from scratch.
+
+Problem found: email #9 (career office: RSVP by Dec 4) got a reply draft, but none was expected. The email asks me to RSVP, not to write back. Sorting and deadlines were all correct, so corrections.csv could not fix this.
+
+Change: I added one rule to step 6 (reply drafts) of the MailMind instructions: skip emails that ask me to do something elsewhere (RSVP, submit, upload, register) rather than reply, and put the action in "What you need to do" instead.
+
+| Result | Before the change | After the change |
+|---|---|---|
+| Sorted correctly | 10 of 10 | 10 of 10 |
+| Deadlines correct | 10 of 10 | 10 of 10 |
+| Urgent flags correct | 10 of 10 | 10 of 10 |
+| Drafts correct | 9 of 10 (#9 had an unneeded draft) | 10 of 10 |
+| Drafts written | 6 | 4 |
+| Checker verdict | CONFIRMED | CONFIRMED |
+
+Side effect: email #7 (registrar: form needed "soon") also no longer gets a draft, because sending a form counts as "submit". The expected results allow either, so it still passes, but the earlier draft asked the registrar for the exact cutoff date, which was useful.
 
 ## 8. Next Steps
 

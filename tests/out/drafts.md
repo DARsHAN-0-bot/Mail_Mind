@@ -1,59 +1,61 @@
-# Test drafts (not saved to Gmail)
-
 ## 02_recruiter.md · Re: Software Engineering Intern role - quick call?
+
+To: Jane Smith <jane.smith@brightpath-example.com>
 
 Hi Jane,
 
 Thank you for reaching out about the Software Engineering Intern role at BrightPath.
 
-[CONFIRM: whether you want a 20-minute call this week, and the days and times you are available]
+[CONFIRM: whether you want a call, and the times you are free]
+
+Please let me know which time works best for you.
 
 Best regards,
 Darshan
 
 ## 03_group_thread.md · Re: CS 3100 group project - plan
 
-Hi Priya and Alex,
+To: Priya Shah <pshah@example.edu>
 
-Thanks for the update, and for keeping the plan moving.
+Hi Priya,
+
+Thanks for organizing everything and for the update.
 
 [CONFIRM: whether you will present the demo]
-[CONFIRM: whether and when you will put your part in the shared folder before the Sunday deadline]
+
+[CONFIRM: whether and when you will put your parts in the shared folder]
+
+Let me know if you need anything else from me.
 
 Thanks,
 Darshan
 
 ## 06_advisor_question.md · Re: TA position next semester
 
-Hi Dr. Rivera,
+To: Dr. Carlos Rivera <crivera@example.edu>
+
+Dear Dr. Rivera,
 
 Thank you for thinking of me for the CS 2200 TA position next semester.
 
-[CONFIRM: yes or no, whether you are able to TA the course at about 10 hours a week]
+[CONFIRM: whether you are able to TA the course, and the 10 hours a week]
 
-Thanks,
-Darshan
-
-## 07_unclear_deadline.md · Re: Updated enrollment form needed
-
-Dear Office of the Registrar,
-
-Thank you for letting me know that my enrollment verification form is missing a signature.
-
-Could you please tell me the exact date of the cutoff for the updated form?
-
-[CONFIRM: whether and when you will send the signed form]
+Thank you for your time.
 
 Best regards,
 Darshan
 
 ## 08_friend.md · Re: dinner this weekend?
 
-hey Sam!
+To: Sam Patel <sam.patel.example@gmail.com>
 
-thanks for the invite!
+Hi Sam,
 
-[CONFIRM: whether you want to come to dinner on Saturday]
-[CONFIRM: whether you still have Sam's charger, and how you'll get it back]
+Thanks for the invite!
 
+[CONFIRM: whether you can come to dinner on Saturday]
+
+[CONFIRM: whether you still have Sam's charger, and when you will return it]
+
+Thanks,
 Darshan

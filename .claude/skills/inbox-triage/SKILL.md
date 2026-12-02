@@ -90,6 +90,7 @@ Urgent if any of these is true:
 
 ## Step 6: Reply drafts (only for emails that ask the user something)
 - **Skip**: Promotions, "Check, possible scam", emails that ask nothing, and threads that already have a draft. Check with `list_drafts` (query `in:draft`) for a draft with the same `threadId`.
+- **Skip** emails that ask the user to *do* something elsewhere (RSVP, submit, upload, register) rather than *reply*. Put the action in "What you need to do" instead.
 - **Write** a short, friendly reply that sounds like the user's 3 example replies: the same greeting, tone, length and sign-off.
 - **Never agree to anything for the user**: no meeting, time, date, task, yes/no, number or promise. Every place the user must decide gets `[CONFIRM: …]`.
   **This includes statements of willingness or intent.** "I'd be glad to…", "I'm happy to…", "Sounds good", "I will…", "I can…", "I'll send it…" are all promises, and the **whole** commitment goes inside the brackets, not just the detail.
