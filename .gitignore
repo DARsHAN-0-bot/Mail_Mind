@@ -12,3 +12,10 @@ __pycache__/
 *.pyc
 .DS_Store
 ~$*.docx
+
+# Private inbox reports: everything in reports/ stays ignored,
+# except the one sample report made from the pretend test emails.
+/reports/*
+!/reports/sample/
+/reports/sample/*
+!/reports/sample/MailMind_Report_sample.pdf

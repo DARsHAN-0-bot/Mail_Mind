@@ -93,5 +93,8 @@ else:
     print("%s | read %s | drafts %s | %s | cursor=%s" % (when, grab(r"Total collected:\s*\**\s*(\d+)"),
           grab(r"drafts saved:\s*(\d+)"), verdict, grab(r"cursor:\s*(\d+)")))
 PY
+  # PDF copy of this run's results in reports/ (never blocks the check if it fails).
+  /usr/bin/python3 make_run_pdf.py "$TRIAGE" >/dev/null 2>>"${HOME}/Library/Logs/mailmind.log" \
+    || echo "$(date '+%Y-%m-%d %H:%M:%S') PDF report failed" >> "${HOME}/Library/Logs/mailmind.log"
 fi
 echo "$LINE"
