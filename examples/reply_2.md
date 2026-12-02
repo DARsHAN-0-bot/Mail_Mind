@@ -1,10 +1,15 @@
 # Example reply 2
 
-> PLACEHOLDER: paste a real reply you wrote here (remove private details).
-> Mail Mind copies your greeting, tone, length and sign-off from these.
-
 **The email I was answering (short):**
-...
+Omar (CS 3100 group project): "Can you take the conclusion slides? We want to put everything together on Wednesday."
 
 **My reply:**
-...
+
+Hi Omar,
+
+Thanks for organizing this. Yes, I'll take the conclusion slides and send them to you by Tuesday.
+
+Let me know if you want me to cover anything specific.
+
+Thanks,
+Darshan
