@@ -78,6 +78,13 @@ else:
 open(path, "w", encoding="utf-8").write("\n".join(lines))
 PY
 
+# Calendar files for CONFIRMED deadlines (never blocks the check if it fails).
+if [ "$MODE" = "test" ]; then CAL_CSV="tests/out/deadlines.csv"; CAL_DIR="tests/out/calendar"
+else CAL_CSV="deadlines.csv"; CAL_DIR="calendar"; fi
+/usr/bin/python3 make_calendar.py --csv "$CAL_CSV" --dir "$CAL_DIR" --triage "$TRIAGE" \
+  >/dev/null 2>>"${HOME}/Library/Logs/mailmind.log" \
+  || echo "$(date '+%Y-%m-%d %H:%M:%S') calendar step failed" >> "${HOME}/Library/Logs/mailmind.log"
+
 # One log.md line per real run.
 if [ "$MODE" = "real" ]; then
   /usr/bin/python3 - "$TRIAGE" "$LINE" <<'PY' >> log.md
