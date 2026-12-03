@@ -63,8 +63,7 @@ story = []
 verdict = lines[0].strip() if lines else ""
 if verdict:
     colour = "#1E7B34" if verdict.startswith("✅") else "#B00020" if verdict.startswith("❌") else "#B26A00"
-    word = "Checker: " if verdict.startswith(("✅", "❌")) else ""
-    story.append(Paragraph("<b>%s%s</b>" % (word, inline(verdict)),
+    story.append(Paragraph("<b>%s</b>" % inline(verdict),
                            ParagraphStyle("v", parent=base, textColor=colors.HexColor(colour), fontSize=11.5, leading=15)))
 else:
     story.append(Paragraph("<b>Checker: not run yet</b>", ParagraphStyle("v", parent=base, textColor=colors.grey)))
