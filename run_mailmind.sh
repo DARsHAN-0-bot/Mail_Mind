@@ -15,10 +15,9 @@ LOCK="/tmp/mailmind.lock"
 if ! mkdir "$LOCK" 2>/dev/null; then echo "$(stamp) another Mail Mind run is in progress; skipped" >> "$ERRLOG"; exit 0; fi
 trap 'rmdir "$LOCK" 2>/dev/null' EXIT
 
-stop_run() {   # write a STOPPED summary, let the checker script log it, notify
+stop_run() {   # write a STOPPED summary; the checker script logs it and sends the notification
   printf '\n⚠ STOPPED: %s\n' "$1" > triage.md
   ./check_triage.sh >/dev/null 2>>"$ERRLOG"
-  osascript -e "display notification \"⚠ STOPPED: $1\" with title \"Mail Mind\"" 2>/dev/null
   exit 1
 }
 
@@ -69,12 +68,7 @@ if sed -n '1,3p' triage.md 2>/dev/null | grep -q '⚠ STOPPED' && sed -n '1,3p' 
   run_mail_mind
 fi
 
-# 4. The separate, read-only checker writes line 1 of triage.md and the log.md line.
+# 4. The separate, read-only checker writes line 1 of triage.md, the log.md line, the calendar files,
+#    the PDF, and sends the Mac notification with the result.
 VERDICT=$(./check_triage.sh 2>> "$ERRLOG")
-
-# 5. Notification.
-URGENT=$(awk '/^## 🔴 Urgent/{u=1;next} /^## /{u=0} u && /^### /{n++} END{print n+0}' triage.md 2>/dev/null)
-DRAFTS=$(grep -oE 'drafts saved: [0-9]+' triage.md 2>/dev/null | tail -1 | grep -oE '[0-9]+')
-case "$VERDICT" in ✅*) V="✅ CONFIRMED";; ⚠*) V="⚠ STOPPED";; *) V="❌ NOT CONFIRMED";; esac
-osascript -e "display notification \"${URGENT:-0} urgent · ${DRAFTS:-0} drafts · $V\" with title \"Mail Mind\"" 2>/dev/null
 echo "$VERDICT"

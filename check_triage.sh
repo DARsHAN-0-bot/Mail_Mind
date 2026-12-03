@@ -103,5 +103,19 @@ PY
   # PDF copy of this run's results in reports/ (never blocks the check if it fails).
   /usr/bin/python3 make_run_pdf.py "$TRIAGE" >/dev/null 2>>"${HOME}/Library/Logs/mailmind.log" \
     || echo "$(date '+%Y-%m-%d %H:%M:%S') PDF report failed" >> "${HOME}/Library/Logs/mailmind.log"
+
+  # Mac notification with the result (every real run: scheduled, ./run_mailmind.sh, or /triage + this script).
+  case "$LINE" in
+    ⚠*) MSG="${LINE#⚠ STOPPED, not checked: }"; MSG="⚠ STOPPED: ${MSG:0:160}"; SUB="No emails were read" ;;
+    *)  READ=$(grep -oE 'Total collected:[^0-9]*[0-9]+' "$TRIAGE" | grep -oE '[0-9]+$' | head -1)
+        URGENT=$(awk '/^## 🔴 Urgent/{u=1;next} /^## /{u=0} u && /^### /{n++} END{print n+0}' "$TRIAGE")
+        DRAFTS=$(grep -oE 'drafts saved: [0-9]+' "$TRIAGE" | tail -1 | grep -oE '[0-9]+')
+        NEWCAL=$(grep -E '^\*\*New calendar reminders:\*\*' "$TRIAGE" | tail -1 | grep -o '\.ics`' | wc -l | tr -d ' ')
+        MSG="${READ:-?} emails · ${URGENT:-0} urgent · ${DRAFTS:-0} drafts"
+        [ "${NEWCAL:-0}" -gt 0 ] && MSG="$MSG · $NEWCAL new reminders"
+        case "$LINE" in ✅*) SUB="✅ CONFIRMED · PDF saved in reports/";; *) SUB="❌ NOT CONFIRMED · open triage.md";; esac ;;
+  esac
+  osascript -e 'on run argv' -e 'display notification (item 1 of argv) with title "Mail Mind" subtitle (item 2 of argv) sound name "Glass"' \
+            -e 'end run' "$MSG" "$SUB" >/dev/null 2>&1
 fi
 echo "$LINE"
