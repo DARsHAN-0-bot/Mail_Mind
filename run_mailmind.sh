@@ -48,14 +48,26 @@ for i in $(seq 1 20); do
 done
 
 # 3. Mail Mind. Rule files are hard-blocked for this run; nothing is saved to disk except triage.md.
-"$CLAUDE_BIN" -p --model claude-sonnet-5-5 --no-session-persistence \
-  --disallowedTools "Edit(./CLAUDE.md)" "Edit(./contacts.csv)" "Edit(./corrections.csv)" "Edit(./rubric.md)" \
-                    "Edit(./examples/**)" "Edit(./deadlines.py)" "Edit(./deadlines.csv)" "Edit(./log.md)" \
-                    "Edit(./.claude/**)" "Edit(./checker/**)" "Edit(./*.sh)" "Edit(./runs/**)" \
-                    WebFetch WebSearch \
-  -- "Do today's weekday run as described in CLAUDE.md." \
-  < /dev/null > /dev/null 2>> "$ERRLOG"
-echo "$(stamp) mail mind exit code $?" >> "$ERRLOG"
+run_mail_mind() {
+  "$CLAUDE_BIN" -p --model claude-sonnet-5-5 --no-session-persistence \
+    --disallowedTools "Edit(./CLAUDE.md)" "Edit(./contacts.csv)" "Edit(./corrections.csv)" "Edit(./rubric.md)" \
+                      "Edit(./examples/**)" "Edit(./deadlines.py)" "Edit(./deadlines.csv)" "Edit(./log.md)" \
+                      "Edit(./.claude/**)" "Edit(./checker/**)" "Edit(./*.sh)" "Edit(./runs/**)" \
+                      WebFetch WebSearch \
+    -- "Do today's weekday run as described in CLAUDE.md." \
+    < /dev/null > /dev/null 2>> "$ERRLOG"
+  echo "$(stamp) mail mind exit code $?" >> "$ERRLOG"
+}
+run_mail_mind
+
+# 3b. If Mail Mind stopped because Gmail failed, wait 15 minutes and try once more.
+#     (Only for Gmail problems: a missing file or other stop is not retried.)
+if sed -n '1,3p' triage.md 2>/dev/null | grep -q '⚠ STOPPED' && sed -n '1,3p' triage.md | grep -qi 'gmail'; then
+  echo "$(stamp) Gmail failed; retrying Mail Mind once in 15 minutes" >> "$ERRLOG"
+  sleep 900
+  rm -f triage.md
+  run_mail_mind
+fi
 
 # 4. The separate, read-only checker writes line 1 of triage.md and the log.md line.
 VERDICT=$(./check_triage.sh 2>> "$ERRLOG")
